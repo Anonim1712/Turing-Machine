@@ -44,6 +44,58 @@ table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-ra
 
 @media(max-width:850px){.navlinks{display:none;position:absolute;top:72px;left:0;right:0;padding:18px 22px;background:#0b1020;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.container{width:min(100% - 28px,1120px)}.hero{padding:58px 0 45px}h1{letter-spacing:-1.5px}.grid,.two-col,.steps{grid-template-columns:1fr}.hero-visual{padding:16px}.cell{width:43px;height:43px}.sim-cell{width:43px;height:43px}th,td{padding:10px;font-size:.86rem}.table-wrap{overflow-x:auto}table{min-width:590px}}
+
+/* TuringLab — 8-bit visual system */
+:root{--bg:#f3f0f2;--panel:#fff;--panel2:#f5efff;--text:#17121d;--muted:#625a69;--blue:#4523e8;--purple:#ed4fa8;--line:#d8cfe0;--green:#248b66;--orange:#b86a24}
+html{scroll-padding-top:84px}
+body{background:#f3f0f2;color:var(--text);font-family:"Courier New",ui-monospace,monospace;line-height:1.65}
+::selection{background:#4523e8;color:#fff}
+header{background:#f3f0f2f2;border-bottom:3px solid #17121d;backdrop-filter:none}
+.brand{font-family:"Courier New",monospace;font-weight:900;letter-spacing:-1px;text-transform:uppercase}
+.brand span,.gradient{color:#4523e8;background:none;-webkit-text-fill-color:initial}
+.navlinks{font-family:"Courier New",monospace;color:#554c5b;font-weight:700}
+.navlinks a{padding:8px 10px}
+.navlinks a:hover,.navlinks a[aria-current="location"]{color:#4523e8;background:#e6ddff;outline:2px solid #4523e8}
+.menu{border:2px solid #17121d;border-radius:0;color:#17121d}
+.hero{padding:78px 0 62px}
+.eyebrow,.pill{border:2px solid #17121d;border-radius:0;background:#e8e0ff;color:#3218b8;font-weight:800}
+.dot{border-radius:0;box-shadow:4px 0 #248b66,-4px 0 #248b66,0 4px #248b66,0 -4px #248b66}
+h1,h2,h3,.section-kicker,.visual-label,.head-caption,.num,.sim-arrow,.btn,.profile{font-family:"Courier New",monospace}
+h1{font-size:clamp(2.5rem,7vw,5.5rem);line-height:1.03;letter-spacing:-3px;text-transform:uppercase}
+h2{letter-spacing:-1.5px;text-transform:uppercase}
+.lead,.intro,.card p,.step p{font-family:Arial,sans-serif;line-height:1.7}
+.btn{border:2px solid #17121d;border-radius:0;background:#fff;color:#17121d;box-shadow:4px 4px 0 #17121d;transition:transform .12s steps(2),box-shadow .12s steps(2),background .12s}
+.btn.primary{background:#ed4fa8;color:#241024;border:2px solid #17121d}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #17121d;filter:none}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 #17121d}
+section{border-top:2px solid #d8cfe0}
+.section-kicker{color:#4523e8;letter-spacing:1px}
+.hero-visual,.card,.step,.simulator,.video-frame,.callout{border:2px solid #17121d;border-radius:0;background:#fff;box-shadow:6px 6px 0 #d8c9f3}
+.hero-visual{background:#fff}
+.visual-label{color:#6c6173}
+.cell,.sim-cell{border:2px solid #17121d;border-radius:0;background:#eee9f4;color:#17121d;box-shadow:3px 3px 0 #bdb0cb}
+.cell.active,.sim-cell.head{background:#e2d9ff;border:3px solid #4523e8;box-shadow:3px 3px 0 #4523e8}
+.cell:hover{transform:translateY(-3px);border-color:#ed4fa8}
+.icon{border:2px solid #17121d;border-radius:0;background:#eee7ff;color:#4523e8}
+.callout{border-left:7px solid #ed4fa8;background:#fff8fc;color:#33283a}
+.video-frame{background:#17121d;box-shadow:6px 6px 0 #d8c9f3}
+.video-frame video{background:#17121d}
+.profile{border-left:5px solid #4523e8;padding-left:14px;color:#625a69}
+.profile b{color:#17121d}
+th{background:#e8e0ff;color:#26157d}
+th,td{border-bottom:2px solid #d8cfe0}
+.answer{border:2px solid #d8cfe0;border-radius:0;background:#fff}
+.answer:hover,.answer.selected{border-color:#4523e8;background:#f0ebff}
+footer{border-top:3px solid #17121d;background:#eae3ef}
+.reveal{transform:translateY(10px);transition:opacity .35s ease,transform .35s steps(3)}
+.cursor-dot,.cursor-ring{border-radius:0;transform:translate(-50%,-50%);pointer-events:none}
+.cursor-dot{width:6px;height:6px;background:#4523e8;box-shadow:6px 0 #4523e8,0 6px #4523e8,6px 6px #4523e8,12px 6px #ed4fa8,6px 12px #4523e8}
+.cursor-ring{width:28px;height:28px;border:2px dashed #4523e8;background:#ffffff30;transition:width .12s steps(2),height .12s steps(2),border-color .12s steps(2),opacity .12s}
+.cursor-ring.is-hover{width:40px;height:40px;border:3px solid #ed4fa8;background:#ed4fa822;box-shadow:4px 4px 0 #4523e8}
+@media(pointer:fine) and (prefers-reduced-motion:no-preference){body.custom-cursor,body.custom-cursor a,body.custom-cursor button,body.custom-cursor label{cursor:none}.cursor-dot,.cursor-ring{opacity:1}}
+@media(max-width:760px){.navlinks{background:#f3f0f2;border:2px solid #17121d;box-shadow:4px 4px 0 #d8c9f3}.hero{padding-top:48px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
@@ -262,7 +314,7 @@ if (finePointer.matches) {
   ring.style.left = dot.style.left = `${event.clientX}px`;
   ring.style.top = dot.style.top = `${event.clientY}px`;
  }, { passive: true });
- document.querySelectorAll('a,button,.answer,.cell').forEach(el => {
+ document.querySelectorAll('a,button,.answer,.cell,.card,.step,.sim-cell,.profile').forEach(el => {
   el.addEventListener('pointerenter', () => ring.classList.add('is-hover'));
   el.addEventListener('pointerleave', () => ring.classList.remove('is-hover'));
  });
